@@ -1,5 +1,5 @@
 ---
-title : "What a fully agentic fleet cannot do on its own"
+title : "What the human adds to a fully agentic fleet"
 subtitle : "The human side of enabling upstream unit tests"
 date : 2026-12-04T05:00:00+02:00
 tags : ["openSUSE", "SLES", "SUSE", "Quality engineering", "LLM", "OBS"]
