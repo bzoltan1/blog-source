@@ -8,11 +8,15 @@ type: post
 
 This is the follow up to [the first post]({{< ref "2026-11-23-Enabling-upstream-unit-tests.md" >}}) about enabling upstream unit tests in the packages. The first post was about the idea, the first hand made changes and the container that could repeat the work. This one is about what I learned when the work became a real job at scale. The project went well, even better than I planned. The interesting part is what running at that scale taught me.
 
+{{< figure src="/unit-test-enabler-title.png" width="90%" alt="Title slide of the unit test enabler presentation" >}}
+
 At the time of writing more than a hundred changes are accepted or merged and close to four hundred packages have been investigated. That is a good result. Of the rest, about one hundred and seventy turned out to have no usable upstream unit tests at all. Some changes are under human review, as the policy in Factory dictates. A small number were declined or withdrawn, each for a reason. But the interesting part is not the count. The interesting part is what the work cost in human attention, and what I learned about the role of a human in a fully agentic workflow.
 
 ## The fleet that kept going
 
 The driver I used kept a fixed number of containers running. Each container took one package, worked through the prompt, built locally, went through the worker and reviewer loop, and opened a request when the gate opened. When a container finished, the driver started another one. For hours the fleet worked without me touching it. That is the part the first post described as the promise of the approach, and it is real. It was pleasant to see the monotonous, repetitive work become a process I could observe. The work happened, the reports appeared, and nobody was typing.
+
+{{< figure src="/unit-test-enabler-workflow.png" width="100%" alt="Four step workflow of the unit test enabler" >}}
 
 But all of those requests and pull requests were opened under my name. That has a simple consequence. I had to review every one of them. Not only the technical diff. The message, the test counts, the skips, the claims about the build, the promise that the change is small and safe. I am not an expert in hundreds of packages. I know a lot about packaging and testing in general, but every package has its own history, its own build system and its own maintainer. I read the reports and the diffs with that limit in mind. Errare humanum est. I make mistakes too.
 
@@ -30,6 +34,8 @@ I found other gaps in the same way. A build matrix can make a version guard poin
 
 The part I understood only after many reviews is that a contribution is not only a technical act. The receiving side is a human. That human has their own intent, motivations, requirements, compromises and cost concerns. A change can be correct and still be wrong for the person who has to carry it.
 
+{{< figure src="/unit-test-enabler-human-role.png" width="100%" alt="What the human does in a fully agentic workflow" >}}
+
 A few maintainers pushed back because they were worried, rightly, that enabling unit tests would create more work for them. A flaky test can stop a build. A failing test can stop a security update. The maintainer is the one who gets the bug report, the one who has to decide whether to fix the test or skip it, and the one who has to explain the delay. An AI agent cannot promise that it will help when that happens. I can. An agent cannot commit to a long term collaboration. I can. That difference often decides the conversation.
 
 This is why I sometimes had to step back. AI driven development is a good thing, and I am convinced that some jobs can be safely left to a fully agentic and unattended solution. But not every job, and not every part of every job. Sometimes the right move is to slow down, explain the intention, and find out whether the change fits the plans and the resources of the other person. That is not a failure of the agent. It is the part of the work that the agent cannot do for me.
@@ -42,6 +48,8 @@ A few maintainers asked a fair question. What is the point of running the tests 
 
 The answer is simple once it is said out loud. Upstream runs the tests on their own machines, with their own compiler, their own libraries and their own build options. SUSE ships the same source built with the SUSE toolchain, SUSE patches and SUSE flags. The build and the tests run on the architectures SUSE supports, in the products SUSE ships. That combination is tested nowhere else.
 
+{{< figure src="/unit-test-enabler-why.png" width="100%" alt="Why the build has to run the tests even when upstream does" >}}
+
 Several maintainers accepted the change after that explanation. They did not change their mind because an agent produced a better diff. They changed their mind because a person explained the difference between upstream CI and the build SUSE ships. This is information sharing and sometimes education. It is also part of software engineering. An agent does not sit with a maintainer, answer their questions and explain the intention. I do.
 
 The same human step shows up when the tests find a real product bug. In a few cases the unit tests did find one. The agent could write down the evidence, but a human had to file the bug, talk to the maintainer and follow it up. That is another part of the work that does not fit in a prompt.
@@ -49,6 +57,8 @@ The same human step shows up when the tests find a real product bug. In a few ca
 ## What worked
 
 I consider this exercise a success. Together with dozens of package maintainers I enabled upstream unit tests for more than a hundred important packages, and the work is still going. Better test coverage is not a cosmetic improvement. It is a direct part of quality engineering. Better packaging quality has a direct and an indirect effect on the quality of the products. I am satisfied with that part.
+
+{{< figure src="/unit-test-enabler-status.png" width="100%" alt="Current status of the unit test enablement work" >}}
 
 One package done fully by hand, enabling the unit tests, building them and writing the request, takes several hours. Landing more than a hundred that way would have taken four or five weeks. With the agents it was a fun Hackweek project.
 
