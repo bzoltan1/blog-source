@@ -8,7 +8,7 @@ type: post
 
 Five months ago I wrote about [packaging upstream functional tests]({{< ref "2026-07-25-Enabling-upstream-functional-tests.md" >}}). I enabled 23 packages with installable `-tests` subpackages. I called it a proof of concept, because I knew 23 was not the number that mattered.
 
-Since then they have reached Tumbleweed. They can be installed and run, and some already run in openQA. They did not become a maintenance burden, and I will come back to that. The pilot answered the technical question. The bigger question is why this is still not the default.
+Since then they have reached Tumbleweed. They can be installed and run, and three of them already run in openQA. They did not become a maintenance burden, and I will come back to that. The pilot answered the technical question. The bigger question is why this is still not the default.
 
 ## The free tests we already have
 
@@ -181,6 +181,16 @@ Coverage is not the same as catching a bug. The local build with the tests runni
 The remaining 24 accepted packages need to reach Tumbleweed. After that the interesting part starts. I want to wire the rest of these suites into openQA, so the tests run against the installed package on every Factory build instead of only on my laptop.
 
 The openQA module is simple. Install the `-tests` package and the runner, then run the same command the upstream suite expects. For many packages that is [`gnome-desktop-testing-runner`](https://gitlab.gnome.org/GNOME/gnome-desktop-testing) `<name>`. For others it is a small upstream script. Where it makes sense, I want to do it in an agnostic way, so the same module works on openSUSE and SLE. I wrote about that approach in [Speeding up tests]({{< ref "2026-09-28-Speeding-up-tests.md" >}}).
+
+This is not only a plan. Three of the July packages are already wired into openQA with agnostic tests. Each test installs the `-tests` subpackage and runs its suite. They are scheduled in the Tumbleweed jobs on [openqa.opensuse.org](https://openqa.opensuse.org) and run there now.
+
+| Subpackage | Test | Job |
+|---|---|---|
+| `libsoup-tests` | [`testLibsoup`](https://github.com/os-autoinst/os-autoinst-distri-opensuse/tree/master/data/console/openqa_agnostic/python/testLibsoup) | [6409440](https://openqa.opensuse.org/tests/6409440) |
+| `glib-networking-tests` | [`testGlibNetworking`](https://github.com/os-autoinst/os-autoinst-distri-opensuse/tree/master/data/console/openqa_agnostic/python/testGlibNetworking) | [6409440](https://openqa.opensuse.org/tests/6409440) |
+| `evolution-data-server-tests` | [`testEvolutionDataServer`](https://github.com/os-autoinst/os-autoinst-distri-opensuse/tree/master/data/console/openqa_agnostic/python/testEvolutionDataServer) | [6409441](https://openqa.opensuse.org/tests/6409441) |
+
+Three packages out of 70 is a small start, but it shows that the path works and that the same pattern fits the rest.
 
 SLE is a separate step. The Factory change comes first. The maintenance request follows, with the test set and the dependencies adapted to the older codestream. That workflow is slower and more gated for a reason, and I do not want to rush it.
 
