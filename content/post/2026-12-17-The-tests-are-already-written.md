@@ -94,7 +94,7 @@ Every run wrote a learnings file, whatever the outcome, and every one of them wa
 
 ## How good was the work
 
-I measure quality by the feedback of the people who have to live with the result, not by my own opinion of the diff.
+I do not trust my own opinion of my changes. The maintainers will carry these packages, so their answers are the better measure.
 
 By mid-December 70 functional `-tests` subpackages had landed through OBS submit requests and git pull requests. I use landed to mean a package that a maintainer or devel project has accepted. The 70 include the 23 pilot packages. The rest landed during the December campaign. So far 32 different package maintainers have helped me land these changes with their reviews and approvals. Thank you to all of them.
 
