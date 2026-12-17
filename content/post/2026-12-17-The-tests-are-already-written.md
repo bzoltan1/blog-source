@@ -38,7 +38,9 @@ The second reason is the customer. Many customers run their own quality control 
 
 The pilot is the answer. In five months, none of the 23 packages has needed a fix because of its `-tests` subpackage. The subpackage is opt-in, nothing depends on it, it is not part of the core system, and it can be disabled with one line in the spec. If a test becomes flaky, I will fix it or skip it by name. Turning it off is as easy as turning it on.
 
-At fleet scale the changes are bigger. The July changes averaged 29 added lines and 2 removed. The median change in the December sample added about 49 spec lines and 65 runner lines. The largest runners were `libavif` +775, `libpsl` +567 and `mariadb-connector-c` +494. Two maintainers looked at that and said it is a scalability problem. They are not wrong. The answer is to prefer an existing upstream runner over a new harness, and to keep the runner inside the package.
+The first 23 packages were small. At fleet scale the median change is still modest, about 49 spec lines and 65 runner lines. A few packages need a larger runner, and two maintainers rightly asked whether that scales.
+
+The answer is now part of the fleet. When a package already has an upstream runner, we reuse it, and the packaging change stays small. When it does not, the runner is local to the package and easy to remove. The goal is smaller changes, not larger ones.
 
 If the maintainer still does not want it in their package, there is a clean escape hatch. A separate package that QE owns can carry the tests.
 
